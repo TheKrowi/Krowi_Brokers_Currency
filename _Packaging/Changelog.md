@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 9.2
+### Fixed
+- Turning Track Session Gold on or off in the menu no longer gives an error
+
 ## 9.1 - 2026-09-20
 ### Added
 - Currencies that are at their maximum quantity are now shown in red in the tooltip
