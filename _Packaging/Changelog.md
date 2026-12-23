@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 ## 9.2
 ### Fixed
 - Turning Track Session Gold on or off in the menu no longer gives an error
+- The total and the faction totals include the characters past the maximum number shown, and "more characters" no longer counts hidden ones
 
 ## 9.1 - 2026-09-20
 ### Added

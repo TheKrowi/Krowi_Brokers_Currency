@@ -178,12 +178,6 @@ local function DisplayMoneyContent()
 		-- Skip hidden characters
 		if char.visible then
 			count = count + 1
-			if count > maxChars then
-				local remaining = #sortedCharacters - maxChars
-				GameTooltip:AddLine(string.format('+%d %s', remaining, remaining > 1 and addon.L['more characters'] or addon.L['more character']), 0.7, 0.7, 0.7)
-				break
-			end
-
 			local money = char.money or 0
 			totalMoney = totalMoney + money
 
@@ -193,16 +187,24 @@ local function DisplayMoneyContent()
 				hordeTotal = hordeTotal + money
 			end
 
-			local formattedMoney = addon:FormatMoney(money)
-			local displayName = addon.CharacterData.GetCharacterDisplayName(char, true, currentRealmName)
+			-- Characters past the maximum have no line of their own, but count in the totals
+			if count <= maxChars then
+				local formattedMoney = addon:FormatMoney(money)
+				local displayName = addon.CharacterData.GetCharacterDisplayName(char, true, currentRealmName)
 
-			if char.key == currentKey then
-				displayName = displayName .. ' |TInterface\\COMMON\\Indicator-Green:14|t'
+				if char.key == currentKey then
+					displayName = displayName .. ' |TInterface\\COMMON\\Indicator-Green:14|t'
+				end
+
+				local classColor = addon.CharacterData.GetCharacterClassColor(char)
+				GameTooltip:AddDoubleLine(displayName, formattedMoney, classColor.r, classColor.g, classColor.b, 1, 1, 1)
 			end
-
-			local classColor = addon.CharacterData.GetCharacterClassColor(char)
-			GameTooltip:AddDoubleLine(displayName, formattedMoney, classColor.r, classColor.g, classColor.b, 1, 1, 1)
 		end
+	end
+
+	local remaining = count - maxChars
+	if remaining > 0 then
+		GameTooltip:AddLine(string.format('+%d %s', remaining, remaining > 1 and addon.L['more characters'] or addon.L['more character']), 0.7, 0.7, 0.7)
 	end
 
 	if allianceTotal > 0 and hordeTotal > 0 then
