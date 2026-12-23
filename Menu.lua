@@ -168,7 +168,7 @@ local function CreateSessionTrackingOptions(parentMenu)
 			if not newValue then
 				addon.ResetSessionTracking()
 			end
-			addon.LDB.Update()
+			addon.LDB:Update()
 		end
 	)
 
