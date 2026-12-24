@@ -1,10 +1,18 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## 9.2
+## 9.2 - 2026-12-24
 ### Fixed
 - Turning Track Session Gold on or off in the menu no longer gives an error
 - The total and the faction totals include the characters past the maximum number shown, and "more characters" no longer counts hidden ones
+- With ElvUI Options disabled, the right-click menu on an ElvUI bar opens again instead of giving an error
+- The right-click menu opens without an error when the addon is shown somewhere other than on a Titan Panel bar
+
+### Changed
+- Support for WoW 12.1.7
+- Krowi_Brokers library updated to 2.1
+- Krowi_Menu library updated to 2.3
+- Krowi_Util library updated to 2.8
 
 ## 9.1 - 2026-09-20
 ### Added
